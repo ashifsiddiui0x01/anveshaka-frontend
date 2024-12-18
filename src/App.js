@@ -1,12 +1,37 @@
+import React from "react";
+import {
+  BrowserRouter as Router,
+  Route,
+  Routes,
+} from "react-router-dom";
 
+// import Dashboard from "./components/Dashboard";
 
-import './App.css';
-function App() {
+import Navbar from "./components/Navbar";
+import Sidebar from "./components/Sidebar";
+const App = () => {
+  
+
   return (
-    <div className="bg-blue-700">
-        ANVESHA
-    </div>
-  );
-}
+    <>
+      <Navbar/>
+      <Sidebar />
+      <Routes>
 
-export default App;
+        {/* <Route
+          path="/dashboard"
+          element={<Dashboard/>} />
+      */}
+       
+      </Routes>
+    </>
+  );
+};
+
+const AppWrapper = () => (
+  <Router>
+    <App />
+  </Router>
+);
+
+export default AppWrapper;
